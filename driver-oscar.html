@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Oscar Piastri - Perfil</title><link rel='stylesheet' href='public/css/base.css'/><link href='https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap' rel='stylesheet'></head><body class='driver-page-oscar'>
+<div id='nav-root'></div>
+<script src='src/nav.js'></script>
+<div class='container'>
+  <h2 style='margin-top:0;'>Posición Actual</h2>
+  <div class='simple-card'>
+    <strong style='color:#f5b900'>366 pts</strong><br><span class='small'>Misma brecha que Max con el líder.</span>
+  </div>
+  <hr class='line'/>
+  <h3>Condiciones Para El Golpe</h3>
+  <ul style='font-size:.7rem;line-height:1.4;'>
+    <li>Necesita ganar al menos una carrera principal y sumar fuerte en Sprint.</li>
+    <li>Requiere que Lando tenga un resultado fuera de top 5 en una carrera y que Max no supere sus puntos combinados.</li>
+    <li>Ideal: Oscar gana Abu Dhabi tras podio en Qatar + top 3 en Sprint.</li>
+    <li>Empate: dependerá del countback de mejores puestos (evitar posiciones bajas).</li>
+  </ul>
+  <hr class='line'/>
+  <h3>Simulación Rápida (Mini)</h3>
+  <div id='miniSim'></div>
+  <button class='btn secondary' onclick='runMini()'>Generar 50 escenarios</button>
+  <div class='footer-note'>McLaren Papaya Rising • Página dedicada</div>
+</div>
+<div class='container'>
+  <hr class='line'/>
+  <h3>Calculadora de Escenario Mínimo</h3>
+  <p class='small'>Selecciona un resultado estimado para Oscar en cada sesión y calcula el margen mínimo necesario frente a Lando y Max.</p>
+  <div style='display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;' id='oscarPredict'>
+    <div style='flex:1 1 160px;'><label for='pred-s' class='small'>Sprint</label><br><select id='pred-s' style='width:100%;'></select></div>
+    <div style='flex:1 1 160px;'><label for='pred-q' class='small'>Qatar</label><br><select id='pred-q' style='width:100%;'></select></div>
+    <div style='flex:1 1 160px;'><label for='pred-a' class='small'>Abu Dhabi</label><br><select id='pred-a' style='width:100%;'></select></div>
+  </div>
+  <button class='btn secondary' onclick='calcOscarMinimum()'>Calcular Necesidades</button>
+  <div id='minResult' class='simple-card' style='margin-top:10px;'></div>
+  <hr class='line'/>
+  <h3>Simulación Focalizada (Oscar Fijo)</h3>
+  <p class='small'>Usa los resultados estimados de Oscar y genera escenarios aleatorios para Lando y Max (1000 iteraciones) para estimar probabilidad de título.</p>
+  <button class='btn' onclick='runFocusedSimulation()'>Simular 1000</button>
+  <div id='focusResult' class='simple-card' style='margin-top:10px;'></div>
+  <canvas id='marginSpark' height='60' style='width:100%;margin-top:10px;background:#141c22;border:1px solid #202b33;border-radius:8px;'></canvas>
+  <hr class='line'/>
+  <button class='btn csv' onclick='exportOscarReport()'>Exportar Informe Oscar</button>
+  <div class='footer-note'>McLaren Papaya Rising • Página dedicada</div>
+</div>
+<script src='src/app.js'></script>
+<script> (function(){const t=localStorage.getItem('uiTheme');if(t==='light'){document.body.classList.add('light');}})();
+function runMini(){let wins=0;for(let i=0;i<50;i++){const sim=F1App.generateRandomScenario();const w=F1App.pickWinner(sim);if(w==='Oscar')wins++;}document.getElementById('miniSim').innerHTML=`<div class='small'>Escenarios donde Oscar gana: ${wins}/50 (${(wins/50*100).toFixed(1)}%)</div>`;}
+(function initPredict(){const fill=(sel,arr)=>{arr.forEach((pts,i)=>{const opt=document.createElement('option');opt.value=i;opt.text=i===arr.length-1?'Fuera':(i+1)+'° ('+pts+' pts)';sel.appendChild(opt);});sel.selectedIndex=arr.length-1;};fill(document.getElementById('pred-s'),F1App.PTS_SP);fill(document.getElementById('pred-q'),F1App.PTS_GP);fill(document.getElementById('pred-a'),F1App.PTS_GP);})();
+function calcOscarMinimum(){const is=document.getElementById('pred-s').value;const iq=document.getElementById('pred-q').value;const ia=document.getElementById('pred-a').value;const ptsS=F1App.PTS_SP[is];const ptsQ=F1App.PTS_GP[iq];const ptsA=F1App.PTS_GP[ia];const totalOscar=366+ptsS+ptsQ+ptsA;const baseL=390;const baseM=366;const maxSprint=Math.max(...F1App.PTS_SP);const maxGP=Math.max(...F1App.PTS_GP);const theoreticalRemaining=maxSprint+maxGP+maxGP;const needVsL = Math.max(0, (baseL + theoreticalRemaining) - totalOscar + 1);const needVsM = Math.max(0, (baseM + theoreticalRemaining) - totalOscar + 1);const occupied = ptsS + ptsQ + ptsA;const realisticRemaining = theoreticalRemaining - occupied;const needVsL_real = Math.max(0, (baseL + realisticRemaining) - totalOscar + 1);const needVsM_real = Math.max(0, (baseM + realisticRemaining) - totalOscar + 1);let msg = `<strong>Total proyectado Oscar: ${totalOscar} pts</strong><br>`;msg += `Margen teórico extra vs Lando: ${needVsL===0?'Cumplido':'Necesita que Lando pierda ${needVsL} pts ideales'}<br>`;msg += `Margen teórico extra vs Max: ${needVsM===0?'Cumplido':'Necesita que Max pierda ${needVsM} pts ideales'}<br>`;msg += `Margen realista adicional vs Lando: ${needVsL_real===0?'Cumplido':'Lando debe dejar escapar ~${needVsL_real} pts libres'}<br>`;msg += `Margen realista adicional vs Max: ${needVsM_real===0?'Cumplido':'Max debe dejar escapar ~${needVsM_real} pts libres'}<br>`;msg += `<span class='small'>Nota: Modelo simplificado (no excluye colisiones de puestos exactos entre rivales).</span>`;document.getElementById('minResult').innerHTML=msg;}
+function runFocusedSimulation(){const is=parseInt(document.getElementById('pred-s').value);const iq=parseInt(document.getElementById('pred-q').value);const ia=parseInt(document.getElementById('pred-a').value);const osPtsS=F1App.PTS_SP[is];const osPtsQ=F1App.PTS_GP[iq];const osPtsA=F1App.PTS_GP[ia];const totalOscar=366+osPtsS+osPtsQ+osPtsA;let championCount=0;const margins=[];for(let i=0;i<1000;i++){const randIdx=(limit)=>{let a=Math.floor(Math.random()*(limit+2));if(a>limit)a=limit;return a;};const sL=randIdx(8), sM=randIdx(8);const qL=randIdx(10), qM=randIdx(10);const aL=randIdx(10), aM=randIdx(10);const lPts=F1App.PTS_SP[sL]+F1App.PTS_GP[qL]+F1App.PTS_GP[aL];const mPts=F1App.PTS_SP[sM]+F1App.PTS_GP[qM]+F1App.PTS_GP[aM];const totL=390+lPts;const totM=366+mPts;const winner = (totalOscar>totL && totalOscar>totM)?'Oscar':(totL>=totalOscar && totL>=totM?'Lando':'Max');if(winner==='Oscar')championCount++;margins.push(totalOscar - Math.max(totL,totM));}const prob=(championCount/1000*100).toFixed(1);document.getElementById('focusResult').innerHTML=`<strong>Probabilidad estimada título Oscar (foco): ${prob}%</strong><br><span class='small'>Simulaciones: 1000 | Total fijo Oscar: ${totalOscar}</span>`;drawSparkMargins(margins);}
+function drawSparkMargins(margins){const canvas=document.getElementById('marginSpark');const ctx=canvas.getContext('2d');const w=canvas.width=canvas.clientWidth;const h=canvas.height=canvas.clientHeight;ctx.clearRect(0,0,w,h);if(!margins.length){ctx.fillStyle='#888';ctx.fillText('Sin datos',10,20);return;}const min=Math.min(...margins);const max=Math.max(...margins);const scale=v=> (h-6) - ((v-min)/(max-min||1)*(h-12));ctx.strokeStyle='#f5b900';ctx.lineWidth=1.2;ctx.beginPath();margins.forEach((m,i)=>{const x=i/(margins.length-1)*w;const y=scale(m);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'rgba(245,185,0,0.35)');grad.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=grad;ctx.fill();ctx.fillStyle='#fff';ctx.font='10px Titillium Web';ctx.fillText('Margen (Oscar - Mejor Rival)',10,10);}
+function exportOscarReport(){const is=document.getElementById('pred-s').value;const iq=document.getElementById('pred-q').value;const ia=document.getElementById('pred-a').value;const ptsS=F1App.PTS_SP[is];const ptsQ=F1App.PTS_GP[iq];const ptsA=F1App.PTS_GP[ia];const totalOscar=366+ptsS+ptsQ+ptsA;const txt=`INFORME OSCAR PIASTRI\n====================\nPred Sprint idx:${is} pts:${ptsS}\nPred Qatar idx:${iq} pts:${ptsQ}\nPred Abu idx:${ia} pts:${ptsA}\nTotal Proyectado:${totalOscar}\nEscenario mínimo y simulación generados en la página.\n`;const blob=new Blob([txt],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='oscar_informe.txt';a.click();}
+</script>
+</body></html>

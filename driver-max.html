@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Max Verstappen - Perfil</title><link rel='stylesheet' href='public/css/base.css'/><link href='https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap' rel='stylesheet'></head><body class='driver-page-max'>
+<div id='nav-root'></div>
+<script src='src/nav.js'></script>
+<div class='glass-panel' style='max-width:1080px;margin:0 auto 24px;padding:30px 36px;'>
+  <h2 class='section-title' style='margin-top:0;'>Perfil: Max Verstappen</h2>
+  <div class='container'>
+    <h2 style='margin-top:0;'>Objetivo de Remontada</h2>
+    <div class='simple-card'>
+      <strong style='color:#105bd8'>366 pts</strong><br><span class='small'>Necesita +24 sobre Lando en total restante.</span>
+    </div>
+    <hr class='line'/>
+    <h3>Claves para Ganar</h3>
+    <ul style='font-size:.7rem;line-height:1.4;'>
+      <li>Ganando la Sprint y al menos una carrera principal reduce drásticamente la brecha.</li>
+      <li>Debe evitar que Lando termine delante en Qatar y Abu simultáneamente.</li>
+      <li>Escenario ideal: Max gana Qatar + Abu, Lando fuera del pod en una.</li>
+      <li>Empate forzado requiere mejores puestos combinados (countback).</li>
+    </ul>
+    <hr class='line'/>
+    <h3>Simulación Rápida (Mini)</h3>
+    <div id='miniSim'></div>
+    <button class='btn secondary' onclick='runMini()'>Generar 50 escenarios</button>
+    <div class='footer-note'>Red Bull Charge • Página dedicada</div>
+  </div>
+</div>
+<script src='src/app.js'></script>
+<script> (function(){const t=localStorage.getItem('uiTheme');if(t==='light'){document.body.classList.add('light');}})();
+function runMini(){let wins=0;for(let i=0;i<50;i++){const sim=F1App.generateRandomScenario();const w=F1App.pickWinner(sim);if(w==='Max')wins++;}document.getElementById('miniSim').innerHTML=`<div class='small'>Escenarios donde Max logra título: ${wins}/50 (${(wins/50*100).toFixed(1)}%)</div>`;}
+</script>
+</body></html>

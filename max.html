@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 2025: ULTIMATE CHAMPIONSHIP DECIDER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           THEME VARIABLES
+           ========================================= */
+        :root {
+            --bg-dark: #05070a; /* Más profundo para mayor contraste */
+            --panel-bg: #12171d;
+            --panel-bg-hover: #1d2630;
+            --panel-glow: #22303e;
+            --text-main: #e6e9ed;
+            --text-muted: #8b99ab;
+
+            --lando: #ff8700; /* McLaren Papaya */
+            --max: #105bd8;   /* RB Blue */
+            --oscar: #f5b900; /* Piastri Yellow */
+
+            --neon-cyan: #66fcf1;
+            --neon-green: #39ff14;
+            --danger: #ff2a2a;
+            --warning: #ffb347;
+            --tie: #c724b1;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Titillium Web', sans-serif;
+            background: radial-gradient(circle at 30% 20%, #0e141b 0%, #05070a 70%) fixed;
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Decoración dinámica fondo */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 6px, transparent 6px 14px);
+            mix-blend-mode: overlay;
+            animation: drift 18s linear infinite;
+        }
+        body::after { animation-direction: reverse; opacity: 0.4; }
+        @keyframes drift { from { transform: translateX(0); } to { transform: translateX(60px); } }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 1250px;
+            position: relative;
+        }
+
+        h1 {
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 0 0 5px;
+            font-size: 2.9rem;
+            text-shadow: 0 0 14px rgba(102, 252, 241, 0.35);
+            position: relative;
+        }
+        h1::after {
+            content: "FINAL SHOWDOWN";
+            display: block;
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            margin-top: 6px;
+            color: #1dffea;
+            font-weight: 700;
+            opacity: 0.7;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #141a21, #0d1014);
+            padding: 20px 22px 18px;
+            border-radius: 14px;
+            width: 220px;
+            text-align: center;
+            border-top: 5px solid #555;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03) inset;
+            transition: transform 0.25s, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -60%; left: -10%; width: 120%; height: 220%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 60%);
+            opacity: 0; transition: opacity 0.5s;
+        }
+        .card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 10px 28px -4px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05) inset; }
+        .card:hover::before { opacity: 0.6; }
+
+        .c-lando { border-color: var(--lando); }
+        .c-max { border-color: var(--max); }
+        .c-oscar { border-color: var(--oscar); }
+
+        .pts-big { font-size: 2.6rem; font-weight: 700; line-height: 1; margin: 14px 0 8px; }
+        .badge-pos { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+
+        .delta-small { font-size: 0.7rem; opacity: 0.7; letter-spacing: 1px; }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            background: #0c1014;
+            padding: 6px;
+            border-radius: 36px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.6), 0 0 0 1px #1e2731;
+            backdrop-filter: blur(6px);
+        }
+        .tab-btn {
+            padding: 14px 34px;
+            border: none;
+            background: linear-gradient(180deg, #161e25, #0f1418);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 28px;
+            transition: all 0.35s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        .tab-btn.active {
+            background: linear-gradient(90deg, var(--neon-cyan), #3ef5e8);
+            color: #000;
+            box-shadow: 0 0 18px rgba(102, 252, 241, 0.55);
+        }
+        .tab-btn:not(.active):hover { color: #d5dde6; }
+
+        /* SECTIONS */
+        .section-content {
+            display: none;
+            width: 100%;
+            max-width: 1060px;
+            background: var(--panel-bg);
+            padding: 34px 38px 40px;
+            border-radius: 18px;
+            box-shadow: 0 0 26px -6px rgba(0,0,0,0.6), 0 0 0 1px #1d2a35;
+            border: 1px solid #27333f;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.45s ease;
+        }
+        .section-content.active { display: block; }
+        .section-content::before {
+            content: "";
+            position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(120deg, rgba(255,255,255,0.03), transparent 60%);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* GRID SIMULATOR */
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 170px repeat(3, 1fr);
+            gap: 16px 18px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .col-head { text-align: center; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; letter-spacing: 1px; font-size: 0.75rem; }
+
+        select {
+            width: 100%;
+            padding: 12px 10px;
+            background: #0d1217;
+            color: #e9eef3;
+            border: 1px solid #2d3a46;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: .5px;
+            font-size: 0.8rem;
+            transition: border-color .25s, background .35s;
+        }
+        select:hover { border-color: var(--neon-cyan); }
+        select:disabled { opacity: .35; cursor: not-allowed; }
+        option[data-award="0"] { color: #8895a5; }
+
+        /* RESULT BOX */
+        .result-box {
+            background: linear-gradient(180deg, #10161c, #0b1014);
+            padding: 26px 26px 30px;
+            border-radius: 14px;
+            text-align: left;
+            margin-top: 15px;
+            border: 2px solid #2c3946;
+            position: relative;
+            overflow: hidden;
+        }
+        .result-box::before {
+            content: "";
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 15%, rgba(255,255,255,0.04), transparent 70%);
+            pointer-events: none;
+        }
+        .result-header { font-size:0.75rem; text-transform:uppercase; letter-spacing:2px; margin-bottom:6px; opacity:.75; }
+        .champ-name { font-size:2.1rem; font-weight:800; display:flex; align-items:center; gap:10px; }
+        .champ-name span { font-size:1.2rem; }
+        .tot-line { font-size:0.85rem; margin-top:4px; opacity:.85; }
+        .diff-grid { margin-top:14px; display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+        .diff-item { background:#161e25; padding:10px 12px; border-radius:8px; font-size:0.7rem; letter-spacing:1px; position:relative; }
+        .diff-item strong { display:block; font-size:0.9rem; margin-bottom:4px; }
+        .diff-item::after { content:""; position:absolute; inset:0; border:1px solid #222d36; border-radius:8px; }
+        .keyline { margin:20px 0 12px; height:2px; background:linear-gradient(90deg, var(--lando), var(--max), var(--oscar)); border:none; }
+
+        /* ALERT */
+        #manual-alert { font-size:0.75rem; letter-spacing:1px; }
+        #manual-alert span { font-weight:700; }
+
+        /* PROBABILITY BAR */
+        .probability-bar {
+            display: flex;
+            height: 34px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            background: #232f3a;
+            border:1px solid #2d3a46;
+        }
+        .pb-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #000;
+            transition: width 1s ease-out, filter .8s;
+            width: 0%;
+            position: relative;
+        }
+        .pb-segment::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(0,0,0,0)); mix-blend-mode:overlay; }
+
+        /* CONTROLS */
+        .controls-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .search-input {
+            flex-grow: 1;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #2d3a46;
+            background: #0d1217;
+            color: white;
+            font-size: 0.85rem;
+            letter-spacing:.5px;
+        }
+        .search-input:focus { outline:2px solid var(--neon-cyan); }
+
+        .btn-action {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.7rem;
+            position: relative;
+            overflow: hidden;
+            transition: background .35s, transform .25s;
+        }
+        .btn-action:active { transform: scale(.95); }
+        .btn-gen { background: linear-gradient(90deg, var(--neon-cyan), #45f0e4); color: #000; }
+        .btn-exp { background: #2d3a46; color: #fff; }
+        .btn-exp:hover { background:#3a4957; }
+
+        .scenarios-table-container {
+            max-height: 520px;
+            overflow-y: auto;
+            border: 1px solid #2d3a46;
+            border-radius: 10px;
+            background:#10151a;
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+        th { background: #141b22; position: sticky; top: 0; padding: 12px 10px; text-align: left; color: var(--text-muted); letter-spacing:1px; font-weight:700; font-size:0.65rem; }
+        td { padding: 9px 10px; border-bottom: 1px solid #1e2933; }
+        tr { transition: background .25s; }
+        tr:hover { background: var(--panel-bg-hover); }
+
+        .tag { padding: 4px 10px; border-radius: 5px; font-size: 0.6rem; font-weight: 800; letter-spacing:1px; }
+        .tag-win { background: var(--neon-green); color: #020; }
+        .tag-tie { background: var(--tie); color:#fff; }
+        .winner-row td:first-child { filter: brightness(1.2); }
+
+        .scenario-desc { font-family:monospace; color:#aab6c3; font-size:0.68rem; line-height:1.3; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar-track { background: #05070a; }
+        ::-webkit-scrollbar-thumb { background: #22303e; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2e3f50; }
+
+        /* RESPONSIVE */
+        @media (max-width: 880px) {
+            .sim-grid { grid-template-columns: 130px repeat(3, 1fr); }
+        }
+        @media (max-width: 760px) {
+            .sim-grid { grid-template-columns: 1fr; }
+            .col-head { display: none; }
+            .result-box { text-align:center; }
+            .diff-grid { grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); }
+        }
+
+        .pace-bars {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:18px;}
+        .pace-bar {background:#161e25;border:1px solid #22303e;border-radius:8px;padding:6px 10px;position:relative;overflow:hidden;font-size:.65rem;letter-spacing:1px;}
+        .pace-bar span {display:block;font-weight:700;margin-bottom:4px;}
+        .pace-fill {height:6px;border-radius:4px;background:linear-gradient(90deg,var(--lando),var(--neon-cyan));width:0;transition:width .8s ease-out;}
+        .pace-fill.m {background:linear-gradient(90deg,var(--max),#4da3ff);} .pace-fill.o {background:linear-gradient(90deg,var(--oscar),#ffe066);}
+        .result-box.flagged::after {content:"";position:absolute;top:-12px;right:-12px;width:70px;height:70px;background:repeating-linear-gradient(45deg,#fff 0 6px,#000 6px 12px);opacity:.12;transform:rotate(25deg);}
+        .result-box.win-l,.result-box.win-m,.result-box.win-o {animation:pulseChamp 2.8s infinite;}@keyframes pulseChamp {0%{filter:brightness(1);}50%{filter:brightness(1.25);}100%{filter:brightness(1);} }
+        .tie-msg {margin-top:10px;font-size:.65rem;color:var(--tie);font-weight:700;letter-spacing:1px;}
+        .clinch {color:var(--neon-green);font-weight:700;}
+        .sparkline-wrap {display:flex;gap:14px;margin-top:16px;flex-wrap:wrap;}
+        .sparkline-box {background:#10161c;border:1px solid #22303e;border-radius:10px;padding:8px 10px;flex:1 1 160px;min-width:160px;}
+        .sparkline-box h4 {margin:0 0 4px;font-size:.6rem;letter-spacing:1px;color:var(--text-muted);}
+        .sparkline-box canvas {width:100%;height:40px;}
+        .margin-stats {font-size:.6rem;margin-top:10px;color:var(--text-muted);text-align:right;}
+        .row-expand {cursor:pointer;}
+        .row-extra {display:none;font-size:.6rem;background:#141b22;}
+        .row-extra td {padding:8px 10px !important;}
+
+        table thead th:first-child{width:14%;}
+        table thead th:nth-child(2){width:14%;}
+        /* ====== Mejora estética detalle anidado ====== */
+        .detail-container {margin-top:18px; border:1px solid #24303b; border-radius:12px; overflow:hidden; background:#141b1f; box-shadow:0 4px 14px -6px rgba(0,0,0,.6);}
+        .detail-main {width:100%; border-collapse:collapse; font-size:.62rem; letter-spacing:.6px;}
+        .detail-main th {background:#1b2530; padding:8px 10px; text-align:left; font-weight:700; color:#90a4b6; font-size:.55rem; text-transform:uppercase; letter-spacing:1px;}
+        .detail-main td {padding:0; border-bottom:1px solid #1e2933;}
+        .detail-main tr:last-child td {border-bottom:none;}
+        .session-block {padding:10px 12px;}
+        .session-header {display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; font-weight:700; font-size:.65rem;}
+        .session-header .badge {background:#222f3a; padding:3px 8px; border-radius:6px; font-size:.55rem; letter-spacing:1px; font-weight:700; color:#c9d4dd;}
+        .session-header .lead-tag {padding:3px 7px; border-radius:5px; font-size:.5rem; font-weight:700; letter-spacing:.5px;}
+        .lead-l {background:var(--lando); color:#000;}
+        .lead-m {background:var(--max); color:#fff;}
+        .lead-o {background:var(--oscar); color:#000;}
+        .inner-table {width:100%; border-collapse:collapse; font-size:.6rem;}
+        .inner-table th {background:#202b36; padding:4px 6px; text-align:center; font-weight:600; font-size:.5rem; letter-spacing:.5px; color:#a7b5c2;}
+        .inner-table td {padding:5px 6px; text-align:center; border-bottom:1px solid #1e2730; font-family:monospace;}
+        .inner-table tr:last-child td {border-bottom:none;}
+        .row-highlight {background:linear-gradient(90deg, rgba(255,255,255,.08), rgba(0,0,0,.0));}
+        .gap-positive {color:#39ff14;}
+        .gap-negative {color:#ff5252;}
+        .gap-zero {color:#ffc107;}
+        .total-summary {background:#18222c; padding:10px 14px; font-size:.6rem; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;}
+        .total-summary .final-item {background:#222f3a; padding:6px 10px; border-radius:8px; font-weight:700; font-size:.58rem; letter-spacing:.5px; position:relative;}
+        .total-summary .final-item::after {content:""; position:absolute; inset:0; border:1px solid #2d3a46; border-radius:8px;}
+        .rank-order {font-size:.55rem; opacity:.75; letter-spacing:1px;}
+        .countback-note {flex-basis:100%; font-size:.52rem; opacity:.55; margin-top:4px;}
+        @media (max-width:760px){
+            .session-header {flex-direction:column; align-items:flex-start; gap:4px;}
+            .inner-table th, .inner-table td {font-size:.52rem;}
+            .total-summary {flex-direction:column; align-items:flex-start;}
+            .total-summary .final-item {width:100%;}
+        }
+
+        /* Eliminar estilos simples .win-l/.win-m/.win-o (usamos .result-box.win-* ya existente) */
+
+        /* Mini gráfico de barras contribución sesiones */
+        .session-chart {margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;}
+        .sc-block {background:#162029;border:1px solid #22303e;border-radius:10px;padding:8px 10px;font-size:.55rem;letter-spacing:.5px;}
+        .sc-block h5 {margin:0 0 6px;font-size:.55rem;letter-spacing:1px;color:#92a6b8;}
+        .bar-wrap {display:flex;align-items:flex-end;height:46px;gap:4px;margin-bottom:4px;}
+        .bar {flex:1;position:relative;background:#10171d;border-radius:4px;overflow:hidden;height:100%;display:flex;align-items:flex-end;justify-content:center;}
+        .bar span {position:absolute;bottom:2px;left:0;right:0;font-size:.5rem;font-weight:700;}
+        .fill-l {background:linear-gradient(180deg,var(--lando),#ffb15a);}
+        .fill-m {background:linear-gradient(180deg,var(--max),#4da3ff);}
+        .fill-o {background:linear-gradient(180deg,var(--oscar),#ffe177);}
+        .snapshot-controls {display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
+        .btn-mini {padding:8px 14px;font-size:.55rem;border:none;border-radius:6px;font-weight:700;letter-spacing:.5px;cursor:pointer;background:#22303e;color:#e6e9ed;transition:.25s;}
+        .btn-mini:hover {background:#2e3f50;}
+        .compare-box {background:#18222c;border:1px solid #24303b;border-radius:10px;padding:10px 14px;margin-top:16px;font-size:.58rem;letter-spacing:.5px;}
+        .compare-box h4 {margin:0 0 6px;font-size:.6rem;letter-spacing:1px;color:#9fb1c2;}
+        .diff-grid-mini {display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-top:6px;}
+        .diff-item-mini {background:#1f2932;padding:6px 8px;border-radius:6px;font-size:.5rem;position:relative;}
+        .diff-item-mini::after {content:"";position:absolute;inset:0;border:1px solid #293642;border-radius:6px;}
+        .pos-up {color:#39ff14;font-weight:700;}
+        .pos-down {color:#ff4141;font-weight:700;}
+        .compact .detail-container {display:none;} /* oculta breakdown en modo compacto */
+        .toggle-state {margin-top:8px;font-size:.5rem;opacity:.6;text-align:right;}
+
+        /* Quick Summary y Toast */
+        .quick-summary {margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-size:.57rem;}
+        .qs-item {background:#162029;border:1px solid #22303e;border-radius:8px;padding:6px 8px;position:relative;}
+        .qs-item strong {display:block;font-size:.6rem;margin-bottom:2px;}
+        .qs-item::after {content:"";position:absolute;inset:0;border:1px solid #263542;border-radius:8px;pointer-events:none;}
+        .toast-container {position:fixed;bottom:14px;right:14px;display:flex;flex-direction:column;gap:8px;z-index:9999;}
+        .toast {background:#18222c;color:#dfe7ee;padding:10px 14px;border-radius:8px;font-size:.6rem;border:1px solid #24303b;box-shadow:0 4px 14px -6px rgba(0,0,0,.6);animation:fadeIn .35s ease;}
+        .toast.good {border-color:var(--neon-green);} .toast.warn {border-color:var(--warning);} .toast.bad {border-color:var(--danger);}
+
+        /* Tema claro (toggle) */
+        body.light { --bg-dark:#f5f7fa; --panel-bg:#ffffff; --panel-bg-hover:#eef3f7; --text-main:#1c242c; --text-muted:#607080; --panel-glow:#dbe3ea; background:radial-gradient(circle at 30% 20%, #ffffff 0%, #e6eef4 70%) fixed; }
+        body.light .result-box, body.light .card, body.light .sc-block, body.light .qs-item, body.light .compare-box { border-color:#c9d6e1; background:#ffffff; }
+        body.light .diff-item, body.light .pace-bar { background:#f1f6fa; }
+        body.light .tab-btn:not(.active) { background:#e2eaf1; }
+        body.light .section-content { background:#ffffff; }
+        body.light .detail-container { background:#f8fbfd; }
+        body.light .inner-table th { background:#e4edf3; }
+        body.light .inner-table td { background:#ffffff; }
+        body.light .pb-segment { color:#222; }
+        body.light .toast { background:#ffffff; color:#1c242c; }
+
+        /* Histograma */
+        .histogram {margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;font-size:.55rem;}
+        .hist-block {background:#162029;border:1px solid #22303e;border-radius:10px;padding:8px 10px;position:relative;}
+        .hist-block.light {background:#f1f6fa;border-color:#c9d6e1;}
+        .hist-block h5 {margin:0 0 6px;font-size:.55rem;color:#92a6b8;letter-spacing:.8px;}
+        body.light .hist-block h5 {color:#607080;}
+        .hist-bars {display:flex;align-items:flex-end;gap:4px;height:60px;}
+        .hbar {flex:1;position:relative;background:#10171d;border-radius:4px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;font-size:.5rem;font-weight:700;color:#fff;}
+        .hbar span {position:absolute;bottom:2px;left:0;right:0;}
+        .hbar.max {background:linear-gradient(180deg,var(--max),#4da3ff);}
+        .hbar.oscar {background:linear-gradient(180deg,var(--oscar),#ffd75e);}
+        body.light .hbar {background:#dbe6ef;color:#1c242c;}
+        .hist-meta {margin-top:6px;font-size:.5rem;opacity:.65;letter-spacing:.5px;}
+
+        /* Placeholder oculto para reducir advertencias selectores */
+        .selector-placeholder {display:none;}
+
+        /* Subtabla de detalle para Analizador (Monte Carlo) */
+        .mc-detail {background:#10161c; border:1px solid #22303e; border-radius:10px; padding:10px;}
+        body.light .mc-detail {background:#ffffff; border-color:#c9d6e1;}
+        .mc-detail .inner-table th {font-size:.52rem;}
+        .mc-detail .inner-table td {font-size:.56rem;}
+    </style>
+</head>
+<body>
+
+<!-- Placeholder para sparkline (marca de uso de clases) -->
+<div class="sparkline-wrap" style="display:none"><div class="sparkline-box"><h4 style="margin:0;font-size:.5rem">Placeholder</h4><canvas></canvas></div></div>
+
+<header>
+    <h1>F1 2025 Championship Hub</h1>
+    <div style="color:var(--text-muted); font-size:0.8rem; letter-spacing:1px;">SIMULADOR DE ESCENARIOS Y PROBABILIDADES</div>
+
+    <div class="cards-container">
+        <div class="card c-lando">
+            <div class="badge-pos">LÍDER ACTUAL</div>
+            <div class="pts-big">390</div>
+            <div>Lando Norris</div>
+            <div class="delta-small">Verstappen & Piastri a -24</div>
+        </div>
+        <div class="card c-max">
+            <div class="badge-pos">CAZADOR</div>
+            <div class="pts-big">366</div>
+            <div>Max Verstappen</div>
+            <div class="delta-small">Necesita 24+ pts sobre Lando</div>
+        </div>
+        <div class="card c-oscar">
+            <div class="badge-pos">WILDCARD</div>
+            <div class="pts-big">366</div>
+            <div>Oscar Piastri</div>
+            <div class="delta-small">Misiones imposibles: doble sobre Norris</div>
+        </div>
+    </div>
+</header>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('sim')">🎮 Simulador Manual</button>
+    <button class="tab-btn" onclick="switchTab('data')">📊 Analizador de Resultados</button>
+</div>
+
+<div id="tab-sim" class="section-content active">
+    <h2 style="color:var(--neon-cyan); margin-top:0;">GOD MODE: Controla el Destino</h2>
+    <!-- Actualizamos descripción para reflejar nueva validación preventiva -->
+    <p style="color:var(--text-muted); font-size:0.85rem;">Selecciona posiciones únicas en cada sesión (no se permiten duplicados dentro de puntos). Si intentas elegir una ya ocupada se revierte a "Fuera". "Fuera" indica fuera del rango de puntos.</p>
+
+    <div class="sim-grid">
+        <div></div> <div class="col-head" style="color:var(--lando)">LANDO</div>
+        <div class="col-head" style="color:var(--max)">MAX</div>
+        <div class="col-head" style="color:var(--oscar)">OSCAR</div>
+
+        <div style="font-weight:bold; color:var(--text-main);">SPRINT QATAR</div>
+        <select id="sprint-l" aria-label="Sprint Qatar Lando" onchange="handleManualChange('sprint','l')"></select>
+        <select id="sprint-m" aria-label="Sprint Qatar Max" onchange="handleManualChange('sprint','m')"></select>
+        <select id="sprint-o" aria-label="Sprint Qatar Oscar" onchange="handleManualChange('sprint','o')"></select>
+
+        <div style="font-weight:bold; color:var(--text-main);">GP QATAR</div>
+        <select id="gpq-l" aria-label="GP Qatar Lando" onchange="handleManualChange('gpq','l')"></select>
+        <select id="gpq-m" aria-label="GP Qatar Max" onchange="handleManualChange('gpq','m')"></select>
+        <select id="gpq-o" aria-label="GP Qatar Oscar" onchange="handleManualChange('gpq','o')"></select>
+
+        <div style="font-weight:bold; color:var(--text-main);">GP ABU DHABI</div>
+        <select id="gpa-l" aria-label="GP Abu Dhabi Lando" onchange="handleManualChange('gpa','l')"></select>
+        <select id="gpa-m" aria-label="GP Abu Dhabi Max" onchange="handleManualChange('gpa','m')"></select>
+        <select id="gpa-o" aria-label="GP Abu Dhabi Oscar" onchange="handleManualChange('gpa','o')"></select>
+    </div>
+
+    <!-- Ajustamos texto del alert para nueva lógica -->
+    <div id="manual-alert" style="color:var(--warning); display:none; text-align:center; margin-bottom:12px;">
+        ⚠ Validación: <span id="manual-alert-msg"></span>
+    </div>
+
+    <div id="manual-result" class="result-box">
+        Esperando datos...
+    </div>
+
+    <!-- Botones extra -->
+    <div class="snapshot-controls">
+        <button class="btn-mini" onclick="saveSnapshot()">Guardar Snapshot</button>
+        <button class="btn-mini" onclick="compareSnapshot()">Comparar Snapshot</button>
+        <button class="btn-mini" onclick="toggleCompact()">Toggle Compacto</button>
+        <button class="btn-mini" onclick="autoDramatic()">Escenario Dramático</button>
+    </div>
+    <div class="toggle-state" id="compact-state">Vista: Completa</div>
+
+    <div style="text-align:center; margin-top:24px;">
+        <button class="btn-action btn-exp" onclick="resetManual()">Reiniciar</button>
+    </div>
+
+    <!-- Segunda fila de controles adicionales -->
+    <div class="extra-controls">
+        <button class="btn-mini alt" onclick="optimizeFor('m')">Optimizar Max</button>
+        <button class="btn-mini alt" onclick="optimizeFor('o')">Optimizar Oscar</button>
+        <button class="btn-mini alt" onclick="exportSnapshotDiff()">Exportar Diff Snapshot</button>
+        <button class="btn-mini alt" onclick="toggleTheme()">Toggle Tema Claro/Oscuro</button>
+    </div>
+</div>
+
+<div id="tab-data" class="section-content">
+    <h2 style="color:var(--neon-cyan); margin-top:0;">Analizador Probabilístico (Monte Carlo)</h2>
+    <p style="color:var(--text-muted); font-size:0.85rem;">Simula 10,000 combinaciones pseudoaleatorias ajustadas y encuentra los escenarios críticos. Orden prioriza victorias de Max y Oscar.</p>
+
+    <div class="probability-bar">
+        <div id="bar-lando" class="pb-segment" style="background:var(--lando); width:33%">Lando ?%</div>
+        <div id="bar-max" class="pb-segment" style="background:var(--max); width:33%">Max ?%</div>
+        <div id="bar-oscar" class="pb-segment" style="background:var(--oscar); width:34%">Oscar ?%</div>
+    </div>
+
+    <div class="controls-row">
+        <button class="btn-action btn-gen" onclick="runSimulation()">⚡ Generar Nuevos Escenarios</button>
+        <label for="search-box" style="position:absolute;left:-9999px;">Filtro de escenarios</label>
+        <input type="text" id="search-box" class="search-input" placeholder="Buscar... (ej: 'Max gana', 'Lando 1ro', 'Empate')" onkeyup="filterTable()" aria-label="Filtro de escenarios">
+        <button class="btn-action btn-exp" onclick="exportData()">💾 Exportar Todo (TXT)</button>
+    </div>
+
+    <div class="scenarios-table-container">
+        <table id="results-table">
+            <thead>
+            <tr>
+                <th>Ganador</th>
+                <th>Margen</th>
+                <th>Detalle (Sprint / Qatar / Abu) + Totales</th>
+            </tr>
+            </thead>
+            <tbody id="table-body">
+            <tr><td colspan="3" style="text-align:center; padding:26px;">Presiona "Generar" para iniciar la simulación...</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div id="results-count" style="margin-top:10px; font-size:0.65rem; color:var(--text-muted); text-align:right;"></div>
+</div>
+
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<script>
+    // =========================================
+    // CONSTANTES
+    // =========================================
+    const PTS_GP = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1, 0];
+    const PTS_SP = [8, 7, 6, 5, 4, 3, 2, 1, 0];
+    const INIT_L = 390;
+    const INIT_M = 366;
+    const INIT_O = 366;
+    const DRIVERS = ['l','m','o'];
+    const DRIVER_NAME = { l:'Lando Norris', m:'Max Verstappen', o:'Oscar Piastri' };
+
+    let simulationData = [];
+    let lastAlert='';
+
+    // =========================================
+    // INIT
+    // =========================================
+    function init() {
+        populateSelects();
+        calcManual();
+    }
+
+    function populateSelects() {
+        const races = ['sprint', 'gpq', 'gpa'];
+        races.forEach(r => {
+            DRIVERS.forEach(d => {
+                const sel = document.getElementById(`${r}-${d}`);
+                const ptsArray = r === 'sprint' ? PTS_SP : PTS_GP;
+                sel.innerHTML = '';
+                ptsArray.forEach((pt, i) => {
+                    const opt = document.createElement('option');
+                    opt.value = pt;
+                    opt.text = (i === ptsArray.length - 1) ? 'Fuera' : `${i+1}° (${pt})`;
+                    opt.dataset.pos = i + 1;
+                    opt.dataset.award = pt;
+                    sel.appendChild(opt);
+                });
+                sel.selectedIndex = ptsArray.length - 1;
+            });
+        });
+    }
+
+    // =========================================
+    // TABS
+    // =========================================
+    function switchTab(tab) {
+        document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(`tab-${tab}`).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // =========================================
+    // NUEVA VALIDACIÓN PREVENTIVA
+    // =========================================
+    function updateSelectAvailability(race){
+      const selects=DRIVERS.map(d=>document.getElementById(`${race}-${d}`));
+      const takenPositions=new Set();
+      selects.forEach(sel=>{const idx=sel.selectedIndex;const limit=sel.options.length-1;if(idx<limit){const pos=parseInt(sel.options[idx].dataset.pos);takenPositions.add(pos);} });
+      selects.forEach(sel=>{
+        const limit=sel.options.length-1;
+        [...sel.options].forEach((opt,i)=>{
+          if(i>=limit){opt.disabled=false;return;}
+          const pos=parseInt(opt.dataset.pos);
+          opt.disabled=takenPositions.has(pos)&&i!==sel.selectedIndex;
+        });
+      });
+    }
+
+    function handleManualChange(race, driver){
+      const selChanged=document.getElementById(`${race}-${driver}`);
+      const limit=selChanged.options.length-1;
+      const posSelected=parseInt(selChanged.options[selChanged.selectedIndex].dataset.pos);
+      // Verificar duplicado con otros antes de permitir
+      let duplicate=false;
+      DRIVERS.forEach(d=>{
+        if(d===driver)return;
+        const other=document.getElementById(`${race}-${d}`);
+        const idx=other.selectedIndex;
+        if(idx<limit){const posOther=parseInt(other.options[idx].dataset.pos);if(posOther===posSelected && selChanged.selectedIndex<limit){duplicate=true;}}
+      });
+      if(duplicate){
+        // revertir a fuera
+        selChanged.selectedIndex=limit;
+        showManualAlert(`Posición ya tomada, se revierte ${driver.toUpperCase()} a Fuera.`);
+      } else {
+        hideManualAlert();
+      }
+      updateSelectAvailability(race);
+      calcManual();
+    }
+
+    function showManualAlert(msg){
+      lastAlert=msg;const alertBox=document.getElementById('manual-alert');const alertMsg=document.getElementById('manual-alert-msg');alertMsg.textContent=msg;alertBox.style.display='block';}
+    function hideManualAlert(){if(!lastAlert)return;lastAlert='';document.getElementById('manual-alert').style.display='none';}
+
+    // =========================================
+    // VALIDACIÓN DE POSICIONES ÚNICAS
+    // =========================================
+    function detectClinch(tot){
+      // tot: {l,m,o}
+      const maxRemaining=0; // después de última carrera no queda nada
+      // Antes final podría calcularse, aquí simplificado para estado final
+      const leader=leaderAfter(tot);const others=['l','m','o'].filter(d=>d!==leader.key);
+      let clinched=true;others.forEach(o=>{if(tot[o]+maxRemaining>=tot[leader.key])clinched=false;});
+      return clinched?DRIVER_NAME[leader.key]:null;
+    }
+    function leaderAfter(cum){
+      const maxVal=Math.max(cum.l,cum.m,cum.o);let leadKey='l';if(cum.m===maxVal&&cum.m>=cum.l&&cum.m>=cum.o)leadKey='m';if(cum.o===maxVal&&cum.o>cum.m&&cum.o>=cum.l)leadKey='o';return {key:leadKey,val:maxVal};
+    }
+    function tieAnalysis(tot, points){
+      // simple countback: comparar mejores puestos (más puntos por sesión) luego suma total ya igual
+      const keys=['l','m','o'];
+      const totals=[tot.l,tot.m,tot.o];
+      const max=Math.max(...totals);
+      const tied=keys.filter(k=>tot[k]===max);
+      if(tied.length<=1) return '';
+      // desempate: sumar "score" ordenando cada sesión
+      const sessionKeys=['s','q','a'];
+      const score={l:0,m:0,o:0};
+      sessionKeys.forEach(r=>{
+        // ranking puntos sesión
+        const arr=keys.map(k=>({k,pts:points[r][k]})).sort((a,b)=>b.pts-a.pts);
+        arr.forEach((item,i)=>{score[item.k]+= (3-i);}); // más puntos = más score
+      });
+      const best= tied.slice().sort((a,b)=>score[b]-score[a])[0];
+      if(tied.length===3) return `Triple empate. Countback favorece a ${DRIVER_NAME[best]} (mejores sesiones).`;
+      if(tied.length===2) return `Empate entre ${tied.map(k=>DRIVER_NAME[k]).join(' y ')}. Countback → ${DRIVER_NAME[best]}.`;
+      return '';
+    }
+
+    // =========================================
+    // SIMULADOR MANUAL
+    // =========================================
+    function calcManual() {
+        const getVal = (id) => parseInt(document.getElementById(id).value);
+        const pts = {
+            s: { l: getVal('sprint-l'), m: getVal('sprint-m'), o: getVal('sprint-o') },
+            q: { l: getVal('gpq-l'), m: getVal('gpq-m'), o: getVal('gpq-o') },
+            a: { l: getVal('gpa-l'), m: getVal('gpa-m'), o: getVal('gpa-o') }
+        };
+        const totals = {
+            l: INIT_L + pts.s.l + pts.q.l + pts.a.l,
+            m: INIT_M + pts.s.m + pts.q.m + pts.a.m,
+            o: INIT_O + pts.s.o + pts.q.o + pts.a.o
+        };
+        let winner = 'Lando Norris'; let css = 'win-l'; const top = Math.max(totals.l, totals.m, totals.o);
+        if (totals.m === top && totals.m >= totals.l && totals.m >= totals.o) { winner = 'Max Verstappen'; css = 'win-m'; }
+        if (totals.o === top && totals.o > totals.m && totals.o >= totals.l) { winner = 'Oscar Piastri'; css = 'win-o'; }
+        const diffML = totals.m - totals.l, diffOL = totals.o - totals.l, diffMO = totals.m - totals.o;
+        const neededM = Math.max(0, (totals.l - totals.m) + 1), neededO = Math.max(0, (totals.l - totals.o) + 1);
+        const clinch = detectClinch(totals);
+        const tieMsg = tieAnalysis(totals, pts);
+        const breakdown = buildManualBreakdown(pts);
+        const resBox = document.getElementById('manual-result');
+        resBox.className = `result-box ${css} flagged`;
+        resBox.innerHTML = `<div class="result-header">CAMPEÓN VIRTUAL</div><div class="champ-name">🏆 <span>${winner}</span></div><hr class="keyline" />
+        <div class="tot-line">Lando: <strong>${totals.l}</strong> | Max: <strong>${totals.m}</strong> | Oscar: <strong>${totals.o}</strong></div>
+        <div class="diff-grid">
+          <div class="diff-item" style="border-color:var(--lando);"><strong>Gap Max→Lando</strong>${diffML>=0?'+':''}${diffML} pts</div>
+          <div class="diff-item" style="border-color:var(--lando);"><strong>Gap Oscar→Lando</strong>${diffOL>=0?'+':''}${diffOL} pts</div>
+          <div class="diff-item" style="border-color:var(--max);"><strong>Gap Max→Oscar</strong>${diffMO>=0?'+':''}${diffMO} pts</div>
+          <div class="diff-item" style="border-color:var(--max);"><strong>Necesita Max</strong>${neededM===0?'✅':'+'+neededM+' pts'}</div>
+          <div class="diff-item" style="border-color:var(--oscar);"><strong>Necesita Oscar</strong>${neededO===0?'✅':'+'+neededO+' pts'}</div>
+          <div class="diff-item" style="border-color:var(--tie);"><strong>Estado</strong>${(totals.l===totals.m||totals.l===totals.o||totals.m===totals.o)?'Empates':'Sin empates'}</div>
+        </div>
+        ${clinch?`<div class='clinch' style='margin-top:6px;'>Título asegurado por ${clinch}</div>`:''}
+        ${tieMsg?`<div class='tie-msg'>${tieMsg}</div>`:''}
+        <div class='pace-bars'>
+          <div class='pace-bar'><span>Lando Pace</span><div class='pace-fill l'></div></div>
+          <div class='pace-bar'><span>Max Pace</span><div class='pace-fill m'></div></div>
+          <div class='pace-bar'><span>Oscar Pace</span><div class='pace-fill o'></div></div>
+        </div>
+        ${breakdown}
+        <div style='margin-top:10px;font-size:.55rem;opacity:.55;'>Empates resueltos por countback simplificado. Validación preventiva activa.</div>`;
+        updatePaceBars(totals);
+    }
+
+    function resetManual() {
+        document.querySelectorAll('select').forEach(s => s.selectedIndex = s.options.length - 1);
+        ['sprint','gpq','gpa'].forEach(r => updateSelectAvailability(r));
+        hideManualAlert();calcManual();
+    }
+
+    // =========================================
+    // MONTE CARLO
+    // =========================================
+    function runSimulation() {
+        const iterations = 10000;
+        simulationData = [];
+        let winsL = 0, winsM = 0, winsO = 0;
+
+        const tableBody = document.getElementById('table-body');
+        tableBody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:28px;">⏱ Simulando escenarios...</td></tr>';
+
+        setTimeout(() => {
+            for(let i=0; i<iterations; i++) {
+                const sim = generateRandomScenario();
+                let winner = 'Lando';
+                if (sim.totM >= sim.totL && sim.totM >= sim.totO) winner = 'Max';
+                if (sim.totO >= sim.totL && sim.totO > sim.totM) winner = 'Oscar';
+
+                if(winner === 'Lando') winsL++; else if(winner === 'Max') winsM++; else winsO++;
+
+                simulationData.push({
+                    winner,
+                    totL: sim.totL, totM: sim.totM, totO: sim.totO,
+                    diff: winner === 'Max' ? sim.totM - sim.totL : (winner === 'Oscar' ? sim.totO - sim.totL : sim.totL - sim.totM),
+                    desc: `Sprint: L${sim.sIdx[0]+1} M${sim.sIdx[1]+1} O${sim.sIdx[2]+1} | Qatar: L${sim.qIdx[0]+1} M${sim.qIdx[1]+1} O${sim.qIdx[2]+1} | Abu: L${sim.aIdx[0]+1} M${sim.aIdx[1]+1} O${sim.aIdx[2]+1}`,
+                    raw: sim
+                });
+            }
+
+            const total = winsL + winsM + winsO;
+            const pL = ((winsL/total)*100).toFixed(1);
+            const pM = ((winsM/total)*100).toFixed(1);
+            const pO = ((winsO/total)*100).toFixed(1);
+
+            updateProbabilityBar(pL, pM, pO);
+
+            // Orden custom
+            simulationData.sort((a, b) => {
+                const val = (w) => w === 'Max' ? 3 : (w === 'Oscar' ? 2 : 1);
+                if (val(b.winner) !== val(a.winner)) return val(b.winner) - val(a.winner);
+                // Dentro de mismo ganador ordenar por menor margen (más justo)
+                return Math.abs(a.diff) - Math.abs(b.diff);
+            });
+
+            renderTable(simulationData.slice(0, 600));
+            const stats={
+              L:{totals:totalsL},
+              M:{totals:totalsM,avgMargin:avg(marginsMax),minMargin:Math.min(...marginsMax,0),maxMargin:Math.max(...marginsMax,0)},
+              O:{totals:totalsO,avgMargin:avg(marginsOscar),minMargin:Math.min(...marginsOscar,0),maxMargin:Math.max(...marginsOscar,0)}
+            };
+            renderSimulationExtras(stats);
+        }, 40);
+    }
+
+    function updateProbabilityBar(pL, pM, pO) {
+        const barL = document.getElementById('bar-lando');
+        const barM = document.getElementById('bar-max');
+        const barO = document.getElementById('bar-oscar');
+        barL.style.width = pL + '%'; barL.textContent = `Lando ${pL}%`;
+        barM.style.width = pM + '%'; barM.textContent = `Max ${pM}%`;
+        barO.style.width = pO + '%'; barO.textContent = `Oscar ${pO}%`;
+    }
+
+    function generateRandomScenario() {
+        // Genera índices garantizando unicidad suave de primeros puestos
+        const getPositions = (limit) => {
+            let arr = [];
+            while(arr.length < 3) {
+                let val = Math.floor(Math.random() * (limit + 2)); // algo de peso hacia fuera
+                if (val > limit) val = limit; // fuera de puntos
+                arr.push(val);
+            }
+            // Ajustes de unicidad básicos para top posiciones
+            for (let i=0; i<2; i++) {
+                for (let j=i+1; j<3; j++) {
+                    if (arr[i] === arr[j] && arr[i] < limit) {
+                        arr[j] = arr[j] + 1 <= limit ? arr[j] + 1 : limit; // empuja
+                    }
+                }
+            }
+            return arr;
+        };
+
+        const sIdx = getPositions(8); // sprint indices (0..8)
+        const qIdx = getPositions(10);
+        const aIdx = getPositions(10);
+
+        const ptsL = PTS_SP[sIdx[0]] + PTS_GP[qIdx[0]] + PTS_GP[aIdx[0]];
+        const ptsM = PTS_SP[sIdx[1]] + PTS_GP[qIdx[1]] + PTS_GP[aIdx[1]];
+        const ptsO = PTS_SP[sIdx[2]] + PTS_GP[qIdx[2]] + PTS_GP[aIdx[2]];
+
+        return {
+            totL: INIT_L + ptsL,
+            totM: INIT_M + ptsM,
+            totO: INIT_O + ptsO,
+            sIdx, qIdx, aIdx
+        };
+    }
+
+    // =========================================
+    // TABLA Y BUSQUEDA
+    // =========================================
+    function renderTable(data) {
+        const tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+
+        data.forEach((row,i) => {
+            const tr = document.createElement('tr');
+            tr.className = row.winner === 'Lando' ? 'winner-row' : '';
+            tr.classList.add('row-expand');
+            tr.dataset.index=i;
+            const color = row.winner === 'Max' ? 'var(--max)' : (row.winner === 'Lando' ? 'var(--lando)' : 'var(--oscar)');
+            const marginTag = row.diff === 0 ? `<span class="tag tag-tie">EMPATE</span>` : `<span class="tag tag-win">+${Math.abs(row.diff)} pts</span>`;
+            tr.innerHTML = `
+                <td style="font-weight:800; color:${color}">${row.winner.toUpperCase()}</td>
+                <td>${marginTag}</td>
+                <td class="scenario-desc">
+                    ${row.desc}<br>
+                    <span style="color:#5b6671">Totals → L:${row.totL} M:${row.totM} O:${row.totO}</span>
+                </td>
+            `;
+            const extra = document.createElement('tr');
+            extra.className = 'row-extra';
+            extra.innerHTML = `<td colspan="3">${buildMCSubtable(row)}</td>`;
+            tr.addEventListener('click', () => { extra.style.display = extra.style.display === 'table-row' ? 'none' : 'table-row'; });
+            tbody.appendChild(tr); tbody.appendChild(extra);
+        });
+        document.getElementById('results-count').innerText = `Mostrando ${data.length} escenarios (total base: ${simulationData.length})`;
+    }
+
+    function buildMCSubtable(row){
+        const sessions=[
+            {name:'Sprint', idxs: row.raw.sIdx, ptsArr: PTS_SP},
+            {name:'Qatar', idxs: row.raw.qIdx, ptsArr: PTS_GP},
+            {name:'Abu Dhabi', idxs: row.raw.aIdx, ptsArr: PTS_GP}
+        ];
+        let cum={l:INIT_L,m:INIT_M,o:INIT_O};
+        let html = '<div class="mc-detail">';
+        html += '<table class="inner-table"><thead><tr><th>Sesión</th><th>Lando</th><th>Max</th><th>Oscar</th><th>Acumulados</th><th>Líder</th></tr></thead><tbody>';
+        sessions.forEach(sess=>{
+            const lPts = sess.ptsArr[sess.idxs[0]];
+            const mPts = sess.ptsArr[sess.idxs[1]];
+            const oPts = sess.ptsArr[sess.idxs[2]];
+            const posLabel = (arr,idx)=> (arr[idx]===0? 'Fuera' : (idx+1)+'°');
+            cum.l += lPts; cum.m += mPts; cum.o += oPts;
+            const leader = (cum.l>=cum.m && cum.l>=cum.o)?'L':((cum.m>=cum.l && cum.m>=cum.o)?'M':'O');
+            html += `<tr>
+                <td style="font-weight:700">${sess.name}</td>
+                <td>+${lPts} <span style="opacity:.7">(${posLabel(sess.ptsArr, sess.idxs[0])})</span></td>
+                <td>+${mPts} <span style="opacity:.7">(${posLabel(sess.ptsArr, sess.idxs[1])})</span></td>
+                <td>+${oPts} <span style="opacity:.7">(${posLabel(sess.ptsArr, sess.idxs[2])})</span></td>
+                <td>L:${cum.l} | M:${cum.m} | O:${cum.o}</td>
+                <td><span class="badge">${leader}</span></td>
+            </tr>`;
+        });
+        html += `</tbody><tfoot><tr>
+            <th>Totales</th>
+            <th colspan="2">Ganador: ${row.winner}</th>
+            <th colspan="3">Final → L:${row.totL} | M:${row.totM} | O:${row.totO}</th>
+        </tr></tfoot></table>`;
+        html += '</div>';
+        return html;
+    }
+
+    function filterTable() {
+        const term = document.getElementById('search-box').value.toLowerCase().trim();
+        if (term && term.length < 2) return; // requiere mínimo 2 chars
+        const filtered = simulationData.filter(item => {
+            if (!term) return true;
+            if (term.includes('max') && item.winner === 'Max') return true;
+            if (term.includes('lando') && item.winner === 'Lando') return true;
+            if (term.includes('oscar') && item.winner === 'Oscar') return true;
+            if (term.includes('empate') && item.diff === 0) return true;
+            const fullText = `${item.winner} ${item.desc} ${item.totL} ${item.totM} ${item.totO}`.toLowerCase();
+            return fullText.includes(term);
+        });
+        renderTable(filtered.slice(0, 300));
+    }
+
+    function exportData() {
+        let txt = "REPORTE F1 2025 - SIMULACION MONTE CARLO\n================================\n";
+        simulationData.forEach(d => {
+            txt += `WIN:${d.winner}; L:${d.totL}; M:${d.totM}; O:${d.totO}; MARGEN:${d.diff}; DETALLE:${d.desc}\n`;
+        });
+        const blob = new Blob([txt], {type: 'text/plain'});
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'f1_2025_simulacion.txt';
+        a.click();
+    }
+
+    // =========================================
+    // DETALLES / BREAKDOWN
+    // =============================
+    function buildManualBreakdown(points){
+      // Nueva presentación: tabla principal + subtablas por sesión
+      const sessions=[
+        {key:'s', name:'Sprint Qatar'},
+        {key:'q', name:'GP Qatar'},
+        {key:'a', name:'GP Abu Dhabi'}
+      ];
+      let cumulative={l:INIT_L,m:INIT_M,o:INIT_O};
+      let html='<div class="detail-container">';
+      html+='<table class="detail-main"><thead><tr><th>Sesiones Detalladas</th></tr></thead><tbody>';
+      sessions.forEach((sObj,idx)=>{
+        // Actualizar acumulados usando puntos de esta sesión
+        cumulative.l+=points[sObj.key].l; cumulative.m+=points[sObj.key].m; cumulative.o+=points[sObj.key].o;
+        const leader=leaderAfter(cumulative); // usa función existente
+        const leaderTagClass= leader.key==='l'?'lead-l':(leader.key==='m'?'lead-m':'lead-o');
+        html+='<tr><td>';
+        html+='<div class="session-block">';
+        html+='<div class="session-header">'
+            +'<span>'+sObj.name+'</span>'
+            +`<span class="badge">Acumulado: L ${cumulative.l} | M ${cumulative.m} | O ${cumulative.o}</span>`
+            +`<span class="lead-tag ${leaderTagClass}">Líder: ${leader.key.toUpperCase()}</span>`
+          +'</div>';
+        // Construir subtabla
+        html+='<table class="inner-table">';
+        html+='<thead><tr><th>Piloto</th><th>Puntos Sesión</th><th>Acumulado</th><th>Gap Líder</th><th>% del Líder</th></tr></thead><tbody>';
+        ['l','m','o'].forEach(d=>{
+          const ptsSession=points[sObj.key][d];
+          const acc=cumulative[d];
+          const gap=acc-leader.val; // gap puede ser 0 si líder
+          const gapClass= gap===0?'gap-zero':(gap<0?'gap-negative':'gap-positive');
+          const pct=(acc/leader.val*100).toFixed(1)+'%';
+          const driverNameShort=d==='l'?'Lando':(d==='m'?'Max':'Oscar');
+          html+='<tr class="'+(d===leader.key?'row-highlight':'')+'">'
+            +'<td style="font-weight:700;">'+driverNameShort+'</td>'
+            +'<td>'+ (ptsSession===0?'Fuera':'+'+ptsSession) +'</td>'
+            +'<td>'+acc+'</td>'
+            +`<td class="${gapClass}">${gap>0?'+':''}${gap}</td>`
+            +'<td>'+pct+'</td>'
+            +'</tr>';
+        });
+        html+='</tbody></table>';
+        html+='</div>'; // session-block
+        html+='</td></tr>';
+      });
+      html+='</tbody></table>';
+      // Resumen final
+      const finalOrder=[{k:'l',v:cumulative.l},{k:'m',v:cumulative.m},{k:'o',v:cumulative.o}].sort((a,b)=>b.v-a.v);
+      html+='<div class="total-summary">';
+      finalOrder.forEach((dr,i)=>{
+        const tagClass= dr.k==='l'?'lead-l':(dr.k==='m'?'lead-m':'lead-o');
+        html+=`<div class="final-item ${tagClass}">${i+1}º ${dr.k.toUpperCase()} - ${dr.v} pts</div>`;
+      });
+      html+='<div class="rank-order">Orden final: '+finalOrder.map(o=>o.k.toUpperCase()).join(' > ')+'</div>';
+      html+='<div class="countback-note">Empates se resuelven por countback (mayores puntos en sesiones). Visualización anidada para claridad.</div>';
+      html+='</div>'; // total-summary
+      html+='</div>'; // detail-container
+      return html;
+    }
+    function updatePaceBars(tot){
+      const max=Math.max(tot.l,tot.m,tot.o);
+      ['l','m','o'].forEach(d=>{
+        const fill=document.querySelector(`.pace-fill.${d}`);if(fill){fill.style.width=((tot[d]/max)*100)+'%';}
+      });
+    }
+
+    // =========================================
+    // EXTENSIÓN SIMULACIÓN: SPARKLINES + MÁRGENES
+    // =============================
+    function renderSimulationExtras(stats){
+      // stats: {L:{totals:[],margins:[]},M:{},O:{}}
+      let container=document.querySelector('.sparkline-wrap');
+      if(!container){
+        const barParent=document.querySelector('#tab-data .probability-bar');
+        container=document.createElement('div');container.className='sparkline-wrap';barParent.after(container);
+      } else {container.innerHTML='';}
+      Object.entries(stats).forEach(([driver,data])=>{
+        const box=document.createElement('div');box.className='sparkline-box';
+        box.innerHTML=`<h4>${driver} Totales</h4><canvas></canvas>`;
+        const canvas=box.querySelector('canvas');
+        container.appendChild(box);drawSparkline(canvas,data.totals,driver);
+      });
+      // margen stats globales
+      const ms=document.getElementById('margin-stats')||document.createElement('div');
+      ms.id='margin-stats';ms.className='margin-stats';
+      ms.textContent=`Margen Promedio Max: ${stats.M.avgMargin.toFixed(1)} | Min: ${stats.M.minMargin} | Max: ${stats.M.maxMargin} | Margen Promedio Oscar: ${stats.O.avgMargin.toFixed(1)}`;
+      container.after(ms);
+    }
+    function drawSparkline(canvas,values,label){
+      const ctx=canvas.getContext('2d');const w=canvas.width=canvas.clientWidth;const h=canvas.height=canvas.clientHeight;ctx.clearRect(0,0,w,h);
+      if(!values.length)return;const min=Math.min(...values);const max=Math.max(...values);
+      const scale=v=> (h-8)- ( (v-min)/(max-min||1) * (h-16));
+      ctx.lineWidth=1.4;ctx.strokeStyle= label==='L'?'#ff8700':(label==='M'?'#105bd8':'#f5b900');ctx.beginPath();values.forEach((v,i)=>{const x=i/(values.length-1)*w;const y=scale(v);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+      // fill gradient
+      const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'rgba(255,255,255,0.15)');grad.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=grad;ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fill();
+    }
+
+    // Inicialización: reemplazar populateSelects para aplicar disponibilidad
+    const oldPopulate=populateSelects;
+    populateSelects=function(){oldPopulate();['sprint','gpq','gpa'].forEach(r=>updateSelectAvailability(r));};
+
+    // =========================================
+    // START
+    // =========================================
+    init();
+
+    // ================== Persistencia Local (actualizado) ==================
+function persistSelection(){const races=['sprint','gpq','gpa'];const data={};races.forEach(r=>{data[r]={};DRIVERS.forEach(d=>{data[r][d]=document.getElementById(`${r}-${d}`).selectedIndex;});});localStorage.setItem('manualSelections',JSON.stringify(data));createToast('Selecciones guardadas','good');}
+function loadSelections(){try{const raw=localStorage.getItem('manualSelections');if(!raw)return;const data=JSON.parse(raw);Object.keys(data).forEach(r=>{Object.keys(data[r]).forEach(d=>{const sel=document.getElementById(`${r}-${d}`);if(sel&&data[r][d]<sel.options.length){sel.selectedIndex=data[r][d];}});});['sprint','gpq','gpa'].forEach(r=>updateSelectAvailability(r));createToast('Selecciones cargadas','good');}catch(e){console.warn('No se pudo cargar selecciones',e);} }
+// Toast
+function createToast(msg,type='good'){const wrap=document.getElementById('toast-container');const t=document.createElement('div');t.className='toast '+type;t.textContent=msg;wrap.appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(6px)';setTimeout(()=>t.remove(),400);},3500);}
+// Snapshot
+let snapshot=null;
+function saveSnapshot(){snapshot=collectScenario();createToast('Snapshot guardado','good');}
+function compareSnapshot(){if(!snapshot){showManualAlert('Primero guarda un snapshot.');createToast('No existe snapshot','warn');return;}const current=collectScenario();const diff=computeSnapshotDiff(snapshot,current);renderSnapshotDiff(diff);createToast('Comparación realizada','good');}
+function collectScenario(){const races=['sprint','gpq','gpa'];const obj={};races.forEach(r=>{obj[r]={};DRIVERS.forEach(d=>{const sel=document.getElementById(`${r}-${d}`);obj[r][d]={idx:sel.selectedIndex,text:sel.options[sel.selectedIndex].text};});});obj.totals=calcTotalsFromSelections();return obj;}
+function calcTotalsFromSelections(){const getVal=id=>parseInt(document.getElementById(id).value);const pts={s:{l:getVal('sprint-l'),m:getVal('sprint-m'),o:getVal('sprint-o')},q:{l:getVal('gpq-l'),m:getVal('gpq-m'),o:getVal('gpq-o')},a:{l:getVal('gpa-l'),m:getVal('gpa-m'),o:getVal('gpa-o')}};return {l:INIT_L+pts.s.l+pts.q.l+pts.a.l,m:INIT_M+pts.s.m+pts.q.m+pts.a.m,o:INIT_O+pts.s.o+pts.q.o+pts.a.o};}
+function computeSnapshotDiff(snap,cur){const diff={sessions:[],totals:{}};['sprint','gpq','gpa'].forEach(r=>{DRIVERS.forEach(d=>{const before=snap[r][d].idx;const after=cur[r][d].idx;if(before!==after){diff.sessions.push({race:r,driver:d,before:snap[r][d].text,after:cur[r][d].text,beforeIdx:before,afterIdx:after});}});});DRIVERS.forEach(d=>{const bt=snap.totals[d];const at=cur.totals[d];if(bt!==at){diff.totals[d]={before:bt,after:at,delta:at-bt};}});return diff;}
+function renderSnapshotDiff(diff){let html='<div class="compare-box" id="snapshot-diff">';html+='<h4>Comparación Snapshot</h4>';if(!diff.sessions.length && Object.keys(diff.totals).length===0){html+='<div>Sin cambios respecto al snapshot.</div>';}else{if(diff.sessions.length){html+='<div class="diff-grid-mini">';diff.sessions.forEach(d=>{const improved=d.afterIdx<d.beforeIdx;html+=`<div class="diff-item-mini">${d.r.toUpperCase()} ${d.driver.toUpperCase()}<br><span class="${improved?'pos-up':'pos-down'}">${d.before} → ${d.after}</span></div>`;});html+='</div>';}
+if(Object.keys(diff.totals).length){html+='<hr style="margin:8px 0;opacity:.3;"/><div style="font-size:.55rem;">Totales:</div><div class="diff-grid-mini">';Object.entries(diff.totals).forEach(([d,v])=>{html+=`<div class="diff-item-mini">${d.toUpperCase()} Δ ${v.delta>0?'+':''}${v.delta}<br><span class="${v.delta>0?'pos-up':(v.delta<0?'pos-down':'gap-zero')}">${v.before} → ${v.after}</span></div>`;});html+='</div>';}}html+='</div>';const res=document.getElementById('manual-result');const old=document.getElementById('snapshot-diff');if(old)old.remove();res.appendChild(document.createElement('hr'));res.insertAdjacentHTML('beforeend',html);}
+// Modo compacto
+let isCompact=false;function toggleCompact(){isCompact=!isCompact;const container=document.getElementById('manual-result');if(isCompact){container.classList.add('compact');document.getElementById('compact-state').textContent='Vista: Compacta';createToast('Modo compacto activado','warn');}else{container.classList.remove('compact');document.getElementById('compact-state').textContent='Vista: Completa';createToast('Modo completo','good');}}
+// Escenario dramático auto
+function autoDramatic(){const patterns={sprint:[0,1,8],gpq:[0,9,2],gpa:[1,0,8]};Object.entries(patterns).forEach(([r,posArr])=>{DRIVERS.forEach((d,i)=>{const sel=document.getElementById(`${r}-${d}`);if(sel){sel.selectedIndex=Math.min(posArr[i],sel.options.length-1);}});updateSelectAvailability(r);});calcManual();persistSelection();}
+// Ajustar handleManualChange para persistir
+const oldHandle=handleManualChange;handleManualChange=function(race,driver){oldHandle(race,driver);persistSelection();};
+// Reemplazar init para cargar selecciones
+const oldInit=init;init=function(){oldInit();loadSelections();calcManual();};
+// Reemplazar calcManual para incluir session chart + header update + quick summary
+const originalCalc=calcManual;calcManual=function(){originalCalc();renderSessionChart();updateHeaderCards();renderQuickSummary();};
+function renderSessionChart(){try{const getVal=id=>parseInt(document.getElementById(id).value);const pts={s:{l:getVal('sprint-l'),m:getVal('sprint-m'),o:getVal('sprint-o')},q:{l:getVal('gpq-l'),m:getVal('gpq-m'),o:getVal('gpq-o')},a:{l:getVal('gpa-l'),m:getVal('gpa-m'),o:getVal('gpa-o')}};const container=document.getElementById('manual-result');let chart=container.querySelector('.session-chart');if(!chart){chart=document.createElement('div');chart.className='session-chart';container.appendChild(chart);}chart.innerHTML='';const names={s:'Sprint',q:'Qatar',a:'Abu'};Object.keys(pts).forEach(k=>{const block=document.createElement('div');block.className='sc-block';block.innerHTML='<h5>'+names[k]+'</h5>';const barWrap=document.createElement('div');barWrap.className='bar-wrap';DRIVERS.forEach(d=>{const total=pts[k][d];const maxPossible = (k==='s'?8:25);const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('div');fill.className='fill-'+(d==='l'?'l':(d==='m'?'m':'o'));fill.style.height=((total/(maxPossible||1))*100)+'%';bar.appendChild(fill);const label=document.createElement('span');label.textContent=total;bar.appendChild(label);barWrap.appendChild(bar);});block.appendChild(barWrap);chart.appendChild(block);});}catch(e){console.warn('Chart error',e);} }
+function updateHeaderCards(){const totals=calcTotalsFromSelections();const leaderKey=Object.entries(totals).sort((a,b)=>b[1]-a[1])[0][0];const landoCard=document.querySelector('.card.c-lando');const maxCard=document.querySelector('.card.c-max');const oscarCard=document.querySelector('.card.c-oscar');landoCard.querySelector('.pts-big').textContent=totals.l;maxCard.querySelector('.pts-big').textContent=totals.m;oscarCard.querySelector('.pts-big').textContent=totals.o;const leadVal=totals[leaderKey];['l','m','o'].forEach(d=>{const card=(d==='l'?landoCard:(d==='m'?maxCard:oscarCard));const delta=leadVal-totals[d];const deltaEl=card.querySelector('.delta-small');if(delta===0){deltaEl.textContent='Líder';card.style.filter='brightness(1.15)';}else{deltaEl.textContent='A -'+delta;card.style.filter='brightness(1)';}});}
+function renderQuickSummary(){const totals=calcTotalsFromSelections();const res=document.getElementById('manual-result');let qs=res.querySelector('.quick-summary');if(!qs){qs=document.createElement('div');qs.className='quick-summary';res.appendChild(qs);}const leader=Object.entries(totals).sort((a,b)=>b[1]-a[1])[0];const gaps={l:totals.l-leader[1],m:totals.m-leader[1],o:totals.o-leader[1]};qs.innerHTML='';['l','m','o'].forEach(d=>{const el=document.createElement('div');el.className='qs-item';const name=d==='l'?'Lando':'Max'===d?'Max':'Oscar';const gap=gaps[d];el.innerHTML=`<strong>${name}</strong>Total: ${totals[d]}<br>Gap líder: ${gap===0?'—':(gap>0?'+':'')+gap}<br>${gap===0?'Ventaja':(gap<0?'Recuperando':'Perdiendo')}<br>`;qs.appendChild(el);});}
+// Actualizar persistencia tras reset
+const oldReset=resetManual;resetManual=function(){oldReset();persistSelection();createToast('Reset manual aplicado','warn');};
+</script>
+<!-- Placeholder oculto para que el analizador detecte uso de clases dinámicas -->
+<div class="selector-placeholder lead-l lead-m lead-o row-highlight gap-positive gap-negative gap-zero final-item session-chart sc-block bar-wrap bar fill-l fill-m fill-o pos-up pos-down quick-summary qs-item toast good warn bad margin-stats row-expand row-extra histogram hist-block hbar" style="display:none;"></div>
+</body>
+</html>
